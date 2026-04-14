@@ -4,7 +4,12 @@ import validate from 'middlewares/validate';
 import { authValidation } from 'validations/user';
 import { authController } from 'controllers/user';
 // import verifyCaptcha from 'middlewares/captcha';
+import rateLImit from 'express-rate-limit';
 const router = express.Router();
+const limiter = rateLImit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 5, // limit each IP to 5 requests per windowMs
+});
 /**
  * Register API
  */
@@ -23,7 +28,7 @@ router.post('/send-verify-email', validate(authValidation.sendVerifyEmail), auth
  * OTP-based verification
  * If User did not receive Email during register then call this API Again
  */
-router.post('/send-verify-otp', validate(authValidation.sendVerifyEmail), authController.sendVerifyOtp);
+router.post('/send-verify-otp', limiter, validate(authValidation.sendVerifyEmail), authController.sendVerifyOtp);
 /**
  * OTP-based verification
  * Verify OTP for successfully Signup
@@ -88,4 +93,5 @@ router.post('/refresh-tokens', validate(authValidation.refreshTokens), authContr
  * Logout the API for the User
  */
 router.post('/logout', auth(), validate(authValidation.logout), authController.logout);
-module.exports = router;
+// module.exports = router;
+export default router

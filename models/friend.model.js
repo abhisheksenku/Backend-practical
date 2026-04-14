@@ -2,31 +2,21 @@ import mongoose, { Schema } from "mongoose";
 import toJSON from "./plugins/toJSON.plugin";
 
 const friendSchema = new Schema({
-    fetchAllFriends:{
-        type: String,
-        id: mongoose.Types.ObjectId,
+    senderId:{
+        type: Schema.Types.ObjectId,
         required: true,
-        unique: true
+        ref: "User"
 
     },
-    sendFriendRequest:{
-        type: String,
-        id: mongoose.Types.ObjectId,
+    receiverId:{
+        type: Schema.Types.ObjectId,
         required: true,
-        unique: true
+        ref: "User"
     },
-    friendRequest:{
+    status:{
         type: String,
-        id: mongoose.Types.ObjectId,
-        required: true,
-        unique: true,
-        enum: ["accept" || "reject"],
-    },
-    getFriendRequestWithPagination:{
-        id: mongoose.Types.ObjectId,
-        type:String,
-        required: true,
-        unique: true
+        default: "pending",
+        enum: ["pending", "accepted", "rejected"],
     },
 },{timestamps: true})
 friendSchema.plugin(toJSON)

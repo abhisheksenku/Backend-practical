@@ -1,5 +1,6 @@
 import { Router } from "express";
-
+import auth from "../../middlewares/auth";
+console.log("Friend routes loaded");
 import {
   fetchAllFriends,
   friendRequest,
@@ -9,9 +10,9 @@ import {
 
 const router = Router();
 
-router.route("/friend").get(fetchAllFriends);
-router.route("/friends").post(sendRequest);
-router.route("/friends-request").get(getFriendRequestWithPagination);
-router.route("/friends-request/:id").put(friendRequest);
+router.route("/friend").get(auth(),fetchAllFriends);
+router.route("/friends").post(auth(),sendRequest);
+router.route("/friends-request").get(auth(),getFriendRequestWithPagination);
+router.route("/friends-request/:id").put(auth(),friendRequest);
 
 export default router;

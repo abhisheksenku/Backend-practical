@@ -1,8 +1,10 @@
 import express from 'express';
 import authRoutes from './user/auth/auth.route';
 import userRoutes from './user/user/user.route';
-
+import friendRoute from './friend/friend.routre';
 const router = express.Router();
 router.use('/user', userRoutes);
 router.use('/auth', authRoutes);
-module.exports = router;
+router.use('/', friendRoute);
+// module.exports = router;
+export default router;

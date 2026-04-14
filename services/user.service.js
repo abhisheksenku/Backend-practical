@@ -7,7 +7,8 @@ import httpStatus from 'http-status';
 import { User } from 'models';
 
 export async function getUserById(id, options = {}) {
-  const user = await User.findById(id, options.projection, options);
+  const projection = options.projection || "-password -__v -codes";
+  const user = await User.findById(id, options.projection, options).select(projection);
   return user;
 }
 

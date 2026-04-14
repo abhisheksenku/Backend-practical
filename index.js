@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 // TODO: implement in the future
+import dotenv from "dotenv";
+dotenv.config();
 import config from "config/config";
 import { logger } from "config/logger";
 import app from "./app";
